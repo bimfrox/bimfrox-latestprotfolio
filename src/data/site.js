@@ -20,12 +20,12 @@ export const COMPANY = {
 export const API_BASE = import.meta.env.VITE_API_BASE_URL || "https://bimfrox.vercel.app/api";
 
 export const NAV = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Process", href: "#process" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "About", href: "#about" },
-  { label: "Reviews", href: "#reviews" },
+  { label: "Work", href: "work" },
+  { label: "Services", href: "services" },
+  { label: "Process", href: "process" },
+  { label: "Pricing", href: "pricing" },
+  { label: "About", href: "about" },
+  { label: "Reviews", href: "reviews" },
 ];
 
 export const STATS = [
