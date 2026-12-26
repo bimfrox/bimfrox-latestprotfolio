@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* Logo palette: navy #001537 + orange #FE6902 */
+@theme {
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-ink: #00102b;
+  --color-ink-2: #001537;
+  --color-navy-3: #0b2850;
+  --color-brand: #fe6902;
+  --color-sun: #ffa45c;
+  --color-cream: #fff6ee;
+}
+
+html { scroll-behavior: smooth; overflow-x: clip; }
+section { overflow-x: clip; }
+body {
+  margin: 0;
+  background: #00102b;
+  color: #e6e8f0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: #fe6902; color: #fff; }
+:focus-visible { outline: 2px solid #ffa45c; outline-offset: 3px; }
+
+.font-display { font-family: var(--font-display); }
+.grad-text {
+  background: linear-gradient(100deg, #ffb27a 0%, #fe6902 55%, #ff8a3d 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+  border: 1px solid rgba(255,255,255,.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.btn-grad {
+  background: linear-gradient(110deg, #fe6902, #ff8a3d);
+  color: #fff; font-weight: 700;
+  box-shadow: 0 10px 30px -8px rgba(254,105,2,.65), inset 0 -3px 10px rgba(255,255,255,.25);
+  transition: transform .25s, box-shadow .25s, filter .25s;
+}
+.btn-grad:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 16px 36px -8px rgba(254,105,2,.7), inset 0 -3px 10px rgba(255,255,255,.25); }
+.btn-ghost { border: 1px solid rgba(255,255,255,.2); color: #fff; font-weight: 600; transition: background .25s, border-color .25s; }
+.btn-ghost:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.4); }
+
+/* hero grid + aurora */
+.bg-grid {
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+}
+.outline-text { -webkit-text-stroke: 1.5px rgba(255,255,255,.12); color: transparent; }
+@keyframes drift { 0%,100% { transform: translate3d(0,0,0) scale(1) } 50% { transform: translate3d(40px,-30px,0) scale(1.12) } }
+.aurora { animation: drift 16s ease-in-out infinite; }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.marquee-track { animation: marquee 38s linear infinite; width: max-content; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+@keyframes shine { 0% { transform: translateX(-120%) } 60%,100% { transform: translateX(220%) } }
+.shine::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); animation: shine 3.6s ease-in-out infinite; }
+
+/* spotlight card (cursor-follow glow) */
+.spot { position: relative; overflow: hidden; }
+.spot::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(254,105,2,.2), transparent 55%);
+}
+.spot:hover::before { opacity: 1; }
+
+/* light (cream) section for rhythm */
+.light { background: #fff6ee; color: #001537; }
+.light .spot::before { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(254,105,2,.14), transparent 55%); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aurora, .marquee-track, .floaty, .shine::after { animation: none; }
+}
