@@ -14,8 +14,8 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "py-2" : "py-4"}`}>
-      <div className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 ${scrolled ? "glass mx-3 rounded-2xl py-2 sm:mx-auto" : ""}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 max-lg:border-b max-lg:border-white/10 max-lg:bg-ink max-lg:py-3 ${scrolled ? "max-lg:shadow-lg max-lg:shadow-black/30 lg:py-2" : "lg:py-4"}`}>
+      <div className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 ${scrolled ? "lg:rounded-2xl lg:border lg:border-white/10 lg:bg-white/5 lg:py-2 lg:backdrop-blur-[14px]" : ""}`}>
         <a href="#top" className="flex items-center rounded-xl bg-white px-3 py-1.5" aria-label="BIMFROX home">
           <img src="/logo.png" alt="BIMFROX" className="h-7 w-auto sm:h-8" />
         </a>
@@ -37,7 +37,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="glass mx-3 mt-2 rounded-2xl p-3 lg:hidden">
+        <div className="mx-3 mt-3 rounded-2xl border border-white/10 bg-ink-2 p-3 shadow-2xl shadow-black/50 lg:hidden">
           {NAV.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 text-base font-medium text-slate-200 hover:bg-white/8">
               {l.label}
